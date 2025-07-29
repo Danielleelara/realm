@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Text, TextInput, TouchableOpacity, View } from "react-native";
 import { styles } from "./CommonStyles";
 import GestorDados from "./dados/GestorDados";
-import { Produto } from "./dados/Produto";
+import Produto from "./dados/Produto";
 
 export default function ProdutoForm({ navigation }) {
   const gestor = new GestorDados();
@@ -22,20 +22,20 @@ export default function ProdutoForm({ navigation }) {
         placeholder="Codigo"
         keyboardType={"numeric"}
         value={codigo}
-        onChangeText={setCodigo}
+        onChangeText={text => setCodigo(text)}
       />
       <TextInput
         style={styles.input}
         placeholder="Nome"
         value={nome}
-        onChangeText={setNome}
+        onChangeText={text => setNome(text)}
       />
       <TextInput
         style={styles.input}
         placeholder="Quantidade"
         keyboardType={"numeric"}
         value={quantidade}
-        onChangeText={setQuantidade}
+        onChangeText={text => setQuantidade(text)}
       />
       <TouchableOpacity style={styles.button} onPress={salvar}>
         <Text style={styles.buttonTextBig}>Salvar</Text>

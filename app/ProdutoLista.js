@@ -6,12 +6,13 @@ import GestorDados from './dados/GestorDados';
 import ProdutoItem from './ProdutoItem';
 
  export default function ProdutoLista( { navigation } ) {
- const gestor = new GestorDados();
+
  const [produtos, setProdutos] = useState([]);
 
  const isFocused = useIsFocused();
 
  useEffect(() => {
+     const gestor = new GestorDados();
      gestor.obterTodos().then(objs => setProdutos(objs));
  }, [isFocused]);
 
@@ -20,6 +21,7 @@ import ProdutoItem from './ProdutoItem';
  };
 
  function excluirProduto(codigo){
+     const gestor = new GestorDados();
      gestor.remover(codigo).then(
      gestor.obterTodos().then(objs => setProdutos(objs))
      );
