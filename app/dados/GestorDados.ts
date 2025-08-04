@@ -16,7 +16,6 @@ import Produto from './Produto';
      for(let obj of db.objects<Produto>('Produto')){
          objetos.push(JSON.parse(JSON.stringify(obj)));
      }
-     console.log('aqui', objetos);
      return objetos;
      }
  }
