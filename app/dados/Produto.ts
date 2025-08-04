@@ -1,4 +1,4 @@
-class Produto{
+class Produto {
      codigo: number;
      nome: string;
      quantidade: number;
